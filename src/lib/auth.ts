@@ -67,7 +67,7 @@ export function readAuthErrorFromUrl(): string | null {
     return "구글 로그인이 취소되었어요. 다시 시도해 주세요.";
   }
   if (description?.includes("redirect") || code === "redirect_uri_mismatch") {
-    return "로그인 후 돌아올 주소가 아직 등록되지 않았어요. Supabase Redirect URLs에 http://localhost:5173 을 넣어 주세요.";
+    return "로그인 후 돌아올 주소가 아직 등록되지 않았어요. Supabase Redirect URLs에 이 사이트 주소(로컬이면 http://localhost:5173)를 넣어 주세요.";
   }
   if (description?.toLowerCase().includes("403") || description?.includes("access_denied")) {
     return "이 구글 계정은 아직 테스트 사용자가 아니에요. Google Auth Platform > Audience에 이메일을 추가해 주세요.";

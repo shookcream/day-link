@@ -26,3 +26,5 @@ npm run dev
 ```
 
 브라우저에서 안내된 주소(보통 `http://localhost:5173`)를 엽니다.
+
+Vercel에 올릴 때는 같은 두 변수를 Project Settings > Environment Variables에 넣고 **Redeploy**합니다. Vite는 빌드 시점에 값을 넣기 때문에, 변수만 추가하고 다시 빌드하지 않으면 빈 화면이 됩니다. 배포 주소(`https://day-link.vercel.app`)는 Supabase Redirect URLs와 Google OAuth JavaScript 원본에도 추가합니다.

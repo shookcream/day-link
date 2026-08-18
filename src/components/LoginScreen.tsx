@@ -8,7 +8,9 @@ export default function LoginScreen() {
 
   async function onGoogle() {
     if (!isSupabaseConfigured) {
-      setError("Supabase 환경 변수가 없어요. .env.local을 확인하세요.");
+      setError(
+        "Supabase 환경 변수가 없어요. 로컬은 .env.local, Vercel은 Project Settings > Environment Variables를 확인하세요.",
+      );
       return;
     }
     setBusy(true);
