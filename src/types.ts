@@ -7,6 +7,7 @@ export type CalendarNote = {
   endTime?: string; // "HH:MM" (optional)
   text: string;
   authorName?: string;
+  authorId?: string;
   createdAt: number;
 };
 

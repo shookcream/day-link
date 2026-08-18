@@ -20,7 +20,7 @@ export type Database = {
           date: string
           end_time: string | null
           id: string
-          room_id: string
+          room_id: string | null
           start_time: string | null
           text: string
         }
@@ -31,7 +31,7 @@ export type Database = {
           date: string
           end_time?: string | null
           id?: string
-          room_id: string
+          room_id?: string | null
           start_time?: string | null
           text: string
         }
@@ -42,7 +42,7 @@ export type Database = {
           date?: string
           end_time?: string | null
           id?: string
-          room_id?: string
+          room_id?: string | null
           start_time?: string | null
           text?: string
         }
@@ -60,22 +60,60 @@ export type Database = {
         Row: {
           code: string
           created_at: string
+          created_by: string | null
           id: string
           name: string
         }
         Insert: {
           code: string
           created_at?: string
+          created_by?: string | null
           id?: string
           name?: string
         }
         Update: {
           code?: string
           created_at?: string
+          created_by?: string | null
           id?: string
           name?: string
         }
         Relationships: []
+      }
+      room_members: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          role: string
+          room_id: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          role?: string
+          room_id: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          role?: string
+          room_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_members_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
